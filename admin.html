@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearCut AI — Admin Panel</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+:root{--bg:#0b1020;--card:#141b33;--txt:#eef1ff;--mut:#9aa6cc;--acc:#6c5cff;--acc2:#00d4a6;--grad:linear-gradient(135deg,#6c5cff,#00d4a6)}
+body{background:var(--bg);color:var(--txt);display:flex;min-height:100vh}
+aside{width:240px;background:#0e1430;border-right:1px solid #ffffff14;padding:22px 16px;position:sticky;top:0;height:100vh}
+.logo{font-size:22px;font-weight:800;margin-bottom:6px}.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:11px;color:var(--mut);letter-spacing:2px;margin-top:2px}
+nav{margin-top:26px;display:grid;gap:6px}
+nav button{background:none;border:0;color:var(--mut);text-align:left;padding:12px 14px;border-radius:12px;font-size:15px;cursor:pointer;font-weight:600}
+nav button:hover{color:#fff;background:#ffffff0d}
+nav button.on{background:var(--grad);color:#fff}
+main{flex:1;padding:28px;max-width:1150px}
+h1{font-size:28px} .sub{color:var(--mut);margin:4px 0 24px}
+.page{display:none}.page.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid #ffffff14;border-radius:18px;padding:22px}
+.stat .v{font-size:34px;font-weight:900}.stat .l{color:var(--mut);margin-top:4px}
+.stat .d{font-size:13px;font-weight:700;margin-top:8px}.up{color:var(--acc2)}
+.panel{background:var(--card);border:1px solid #ffffff14;border-radius:18px;padding:22px;margin-bottom:22px}
+.panel h3{margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.bar{flex:1;background:var(--grad);border-radius:8px 8px 0 0;position:relative;min-height:8px}
+.bar span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #ffffff10}
+th{color:var(--mut);font-size:12px;letter-spacing:1px}
+.pill{padding:4px 11px;border-radius:99px;font-size:12px;font-weight:800}
+.free{background:#ffffff18}.pro{background:#6c5cff33;color:#b7aaff}.biz{background:#00d4a633;color:#5ff0cd}
+.on-p{background:#00d4a633;color:#5ff0cd}.off-p{background:#ff547033;color:#ff9db1}
+.btn{background:var(--grad);color:#fff;border:0;padding:10px 18px;border-radius:11px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#ffffff10;border:1px solid #ffffff22}
+.btn.sm{padding:6px 12px;font-size:13px}
+input,select,textarea{width:100%;background:#ffffff0d;border:1px solid #ffffff22;color:#fff;border-radius:11px;padding:11px 13px;margin:6px 0 16px;font-size:14px}
+select option{color:#111}
+label{font-size:13px;color:var(--mut);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.switch{position:relative;width:48px;height:26px;appearance:none;background:#ffffff22;border-radius:99px;cursor:pointer;transition:.2s;vertical-align:middle}
+.switch:checked{background:var(--acc2)}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s}
+.switch:checked::after{left:25px}
+.toast{position:fixed;bottom:24px;right:24px;background:#123528;border:1px solid var(--acc2);color:#c9ffef;padding:14px 20px;border-radius:14px;display:none;font-weight:700;z-index:99}
+.search{max-width:320px}
+@media(max-width:800px){aside{width:70px}aside nav button{font-size:0}aside nav button::first-letter{font-size:18px}.logo{font-size:0}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo">✂️ Clear<span>Cut</span><small>ADMIN PANEL</small></div>
+  <nav id="nav">
+    <button class="on" data-p="dash">📊 Dashboard</button>
+    <button data-p="users">👥 Users</button>
+    <button data-p="ads">📢 Ads Manager</button>
+    <button data-p="plans">💎 Plans &amp; Pricing</button>
+    <button data-p="settings">⚙️ Settings</button>
+    <button onclick="location.href='index.html'">🌐 View Website</button>
+  </nav>
+</aside>
+
+<main>
+<section class="page on" id="dash">
+  <h1>Dashboard</h1><p class="sub">Welcome back, Admin 👋 — here's what's happening today.</p>
+  <div class="stats">
+    <div class="stat"><div class="v" id="sUsers">0</div><div class="l">Total Users</div><div class="d up">▲ 12.4% this week</div></div>
+    <div class="stat"><div class="v" id="sImages">0</div><div class="l">Images Processed</div><div class="d up">▲ 8.1% today</div></div>
+    <div class="stat"><div class="v" id="sRevenue">$0</div><div class="l">Revenue (30d)</div><div class="d up">▲ 21.7% vs last month</div></div>
+    <div class="stat"><div class="v" id="sAds">$0</div><div class="l">Ad Earnings (30d)</div><div class="d up">▲ 5.3% CPM rising</div></div>
+  </div>
+  <div class="panel"><h3>📈 Images processed — last 7 days</h3><div class="bars" id="chart" style="margin-bottom:26px"></div></div>
+  <div class="panel"><h3>🕒 Recent activity</h3>
+    <table><tr><th>TIME</th><th>USER</th><th>ACTION</th><th>PLAN</th></tr><tbody id="activity"></tbody></table></div>
+</section>
+
+<section class="page" id="users">
+  <h1>Users</h1><p class="sub">Manage accounts, plans and credits.</p>
+  <input class="search" id="userSearch" placeholder="🔍 Search name or email…">
+  <div class="panel"><table>
+    <tr><th>USER</th><th>PLAN</th><th>IMAGES USED</th><th>JOINED</th><th>STATUS</th><th>ACTION</th></tr>
+    <tbody id="userRows"></tbody></table></div>
+</section>
+
+<section class="page" id="ads">
+  <h1>Ads Manager</h1><p class="sub">Control every ad slot on the website. Changes save instantly (demo: localStorage).</p>
+  <div class="panel"><h3>Ad slots</h3><table>
+    <tr><th>SLOT</th><th>SIZE</th><th>NETWORK</th><th>IMPRESSIONS</th><th>EARNINGS</th><th>ENABLED</th></tr>
+    <tbody id="adRows"></tbody></table></div>
+
+  <div class="panel"><h3>🟢 Google AdSense</h3>
+    <p style="color:var(--mut);font-size:14px;margin-bottom:14px">Paste your AdSense details after approval. The code must also be added to the website <b>&lt;head&gt;</b> (index.html has a marked placeholder) and <b>ads.txt</b> must sit at your domain root.</p>
+    <div class="row"><div><label>Publisher ID</label><input id="adsensePub" placeholder="ca-pub-1234567890123456"></div>
+    <div><label>Verification meta tag (optional)</label><input id="adsenseMeta" placeholder="&lt;meta name=&quot;google-adsense-account&quot; content=&quot;ca-pub-…&quot;&gt;"></div></div>
+    <label>Auto Ads / ad unit code</label>
+    <textarea id="adsenseCode" rows="4" placeholder="&lt;script async src=&quot;https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-…&quot; crossorigin=&quot;anonymous&quot;&gt;&lt;/script&gt;"></textarea>
+    <label>Your ads.txt line (auto-generated)</label>
+    <input id="adsTxtLine" readonly value="google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0">
+    <button class="btn" onclick="saveAdsense()">💾 Save AdSense Settings</button>
+    <button class="btn ghost" onclick="downloadAdsTxt()">⬇ Download ads.txt</button>
+    <p id="adsenseStatus" style="color:var(--mut);font-size:13px;margin-top:12px"></p>
+  </div>
+  <div class="panel"><h3>➕ Add / update ad code</h3>
+    <div class="row"><div><label>Slot</label><select id="adSlot">
+      <option>leaderboard-top</option><option>in-content</option><option>footer</option><option>sidebar</option><option>download-popup</option></select></div>
+    <div><label>Network</label><select id="adNet"><option>Google AdSense</option><option>Media.net</option><option>Custom HTML</option><option>Direct Sponsor</option></select></div></div>
+    <label>Ad code (paste AdSense / custom HTML)</label>
+    <textarea id="adCode" rows="4" placeholder="&lt;ins class=&quot;adsbygoogle&quot; data-ad-client=&quot;ca-pub-XXXX&quot; …&gt;"></textarea>
+    <button class="btn" onclick="saveAd()">💾 Save Ad Code</button>
+  </div>
+</section>
+
+<section class="page" id="plans">
+  <h1>Plans &amp; Pricing</h1><p class="sub">Edit limits and prices shown on the website.</p>
+  <div class="panel"><table>
+    <tr><th>PLAN</th><th>PRICE / MO</th><th>IMAGE LIMIT</th><th>ADS</th><th>HD</th><th></th></tr>
+    <tbody id="planRows"></tbody></table></div>
+</section>
+
+<section class="page" id="settings">
+  <h1>Settings</h1><p class="sub">Site, AI engine and payment configuration.</p>
+  <div class="panel"><h3>🌐 Website</h3>
+    <div class="row"><div><label>Site name</label><input id="setName" value="ClearCut AI"></div>
+    <div><label>Support email</label><input id="setEmail" value="support@clearcut.ai"></div></div>
+    <label>Free images per day</label><input id="setFree" type="number" value="5">
+    <label><input type="checkbox" class="switch" id="setMaint"> Maintenance mode</label>
+  </div>
+  <div class="panel"><h3>🤖 AI Engine</h3>
+    <label>Provider</label><select id="aiProvider">
+      <option>Browser AI (demo — free, no key)</option>
+      <option>remove.bg API</option><option>ClipDrop API</option>
+      <option>Photoroom API</option><option>Self-hosted rembg</option></select>
+    <label>API key</label><input id="aiKey" type="password" placeholder="Paste API key for production AI quality">
+    <p style="color:var(--mut);font-size:13px">⚠️ Demo mode uses in-browser processing. For true AI cutouts on real photos, add a remove.bg / ClipDrop key here.</p>
+  </div>
+  <div class="panel"><h3>💳 Payments</h3>
+    <label>Gateway</label><select><option>Razorpay</option><option>Stripe</option><option>PayPal</option></select>
+    <div class="row"><div><label>Key ID</label><input placeholder="rzp_live_…"></div>
+    <div><label>Key Secret</label><input type="password" placeholder="••••••••"></div></div>
+    <button class="btn" onclick="saveSettings()">💾 Save All Settings</button>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('cc_admin_'+k))??d}catch(e){return d}},
+             set(k,v){localStorage.setItem('cc_admin_'+k,JSON.stringify(v))}};
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+
+/* Nav */
+document.querySelectorAll('#nav button[data-p]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(b.dataset.p).classList.add('on');});
+
+/* Demo data */
+let users=store.get('users',[
+ {name:'Rahul Sharma',email:'rahul@gmail.com',plan:'Pro',used:212,joined:'02 Dec 2026',active:true},
+ {name:'Priya Verma',email:'priya@yahoo.in',plan:'Free',used:5,joined:'05 Dec 2026',active:true},
+ {name:'Amit Das',email:'amit@shop.in',plan:'Business',used:1480,joined:'18 Nov 2026',active:true},
+ {name:'Sneha Roy',email:'sneha@gmail.com',plan:'Free',used:3,joined:'10 Dec 2026',active:true},
+ {name:'Karan Mehta',email:'karan@studio.co',plan:'Pro',used:287,joined:'28 Nov 2026',active:false},
+ {name:'Ananya Pal',email:'ananya@gmail.com',plan:'Pro',used:96,joined:'08 Dec 2026',active:true}]);
+let ads=store.get('ads',[
+ {slot:'leaderboard-top',size:'728×90',net:'Google AdSense',imp:'48,210',earn:'$96.40',on:true},
+ {slot:'in-content',size:'970×250',net:'Google AdSense',imp:'39,884',earn:'$121.75',on:true},
+ {slot:'footer',size:'728×90',net:'Media.net',imp:'22,105',earn:'$31.20',on:true},
+ {slot:'download-popup',size:'Interstitial',net:'Google AdSense',imp:'12,540',earn:'$88.60',on:false}]);
+let plans=store.get('plans',[
+ {name:'Free',price:0,limit:'5 / day',ads:'Yes',hd:'No'},
+ {name:'Pro',price:9,limit:'300 / mo',ads:'No',hd:'Yes'},
+ {name:'Business',price:29,limit:'2,000 / mo',ads:'No',hd:'Yes'}]);
+
+/* Dashboard */
+function count(el,to,pre=''){let n=0;const step=to/40;const t=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(t)}
+  el.textContent=pre+Math.round(n).toLocaleString()},25)}
+count($('sUsers'),12847);count($('sImages'),96420);count($('sRevenue'),4218,'$');count($('sAds'),338,'$');
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],vals=[820,1040,960,1280,1510,1890,1640];
+$('chart').innerHTML=vals.map((v,i)=>`<div class="bar" style="height:${v/20}%" title="${v} images"><span>${days[i]}</span></div>`).join('');
+$('activity').innerHTML=users.slice(0,5).map((u,i)=>`<tr><td>${['2 min ago','18 min ago','44 min ago','1 hr ago','2 hrs ago'][i]}</td>
+ <td><b>${u.name}</b><br><small style="color:var(--mut)">${u.email}</small></td>
+ <td>${['Removed background','Downloaded HD PNG','Upgraded plan','Removed background','Bulk processed 24 images'][i]}</td>
+ <td><span class="pill ${u.plan==='Free'?'free':u.plan==='Pro'?'pro':'biz'}">${u.plan}</span></td></tr>`).join('');
+
+/* Users */
+function renderUsers(q=''){
+  $('userRows').innerHTML=users.filter(u=>(u.name+u.email).toLowerCase().includes(q.toLowerCase()))
+  .map(u=>{const i=users.indexOf(u);return `<tr>
+   <td><b>${u.name}</b><br><small style="color:var(--mut)">${u.email}</small></td>
+   <td><span class="pill ${u.plan==='Free'?'free':u.plan==='Pro'?'pro':'biz'}">${u.plan}</span></td>
+   <td>${u.used.toLocaleString()}</td><td>${u.joined}</td>
+   <td><span class="pill ${u.active?'on-p':'off-p'}">${u.active?'Active':'Blocked'}</span></td>
+   <td><button class="btn ghost sm" onclick="toggleUser(${i})">${u.active?'Block':'Unblock'}</button>
+       <button class="btn ghost sm" onclick="cyclePlan(${i})">Change Plan</button></td></tr>`}).join('')
+   ||'<tr><td colspan="6">No users found</td></tr>';}
+function toggleUser(i){users[i].active=!users[i].active;store.set('users',users);renderUsers($('userSearch').value);
+  toast(users[i].active?'✅ '+users[i].name+' unblocked':'🚫 '+users[i].name+' blocked')}
+function cyclePlan(i){const order=['Free','Pro','Business'];
+  users[i].plan=order[(order.indexOf(users[i].plan)+1)%3];store.set('users',users);renderUsers($('userSearch').value);
+  toast('💎 '+users[i].name+' → '+users[i].plan+' plan')}
+$('userSearch').oninput=e=>renderUsers(e.target.value);renderUsers();
+
+/* Ads */
+function renderAds(){$('adRows').innerHTML=ads.map((a,i)=>`<tr><td><b>${a.slot}</b></td><td>${a.size}</td>
+ <td>${a.net}</td><td>${a.imp}</td><td>${a.earn}</td>
+ <td><input type="checkbox" class="switch" ${a.on?'checked':''} onchange="toggleAd(${i},this.checked)"></td></tr>`).join('')}
+function toggleAd(i,on){ads[i].on=on;store.set('ads',ads);toast(on?'📢 Ad slot "'+ads[i].slot+'" enabled':'🔕 Ad slot "'+ads[i].slot+'" disabled')}
+function saveAd(){const slot=$('adSlot').value;
+  if(!$('adCode').value.trim()){toast('⚠️ Paste the ad code first');return}
+  store.set('adcode_'+slot,{net:$('adNet').value,code:$('adCode').value});
+  toast('✅ Ad code saved for "'+slot+'" ('+$('adNet').value+')');$('adCode').value=''}
+renderAds();
+
+
+/* AdSense */
+function adsTxtFor(pub){const id=(pub||'').replace(/^ca-/,'').trim()||'pub-XXXXXXXXXXXXXXXX';
+  return 'google.com, '+id+', DIRECT, f08c47fec0942fa0'}
+$('adsensePub').oninput=e=>$('adsTxtLine').value=adsTxtFor(e.target.value);
+function saveAdsense(){const pub=$('adsensePub').value.trim();
+  store.set('adsense',{pub,meta:$('adsenseMeta').value,code:$('adsenseCode').value});
+  $('adsTxtLine').value=adsTxtFor(pub);
+  $('adsenseStatus').textContent=pub?('✅ Saved for '+pub+'. Now: 1) paste the code into index.html <head>, 2) upload ads.txt to your domain root, 3) request review in AdSense.')
+    :'⚠️ Enter your Publisher ID first (AdSense → Account → Account information).';
+  toast(pub?'🟢 AdSense settings saved':'⚠️ Publisher ID missing')}
+function downloadAdsTxt(){const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([adsTxtFor($('adsensePub').value)+'\n'],{type:'text/plain'}));
+  a.download='ads.txt';a.click();toast('⬇ ads.txt downloaded — upload it to your domain root')}
+const savedAdsense=store.get('adsense',null);
+if(savedAdsense){$('adsensePub').value=savedAdsense.pub||'';$('adsenseMeta').value=savedAdsense.meta||'';
+  $('adsenseCode').value=savedAdsense.code||'';$('adsTxtLine').value=adsTxtFor(savedAdsense.pub)}
+
+/* Plans */
+function renderPlans(){$('planRows').innerHTML=plans.map((p,i)=>`<tr><td><b>${p.name}</b></td>
+ <td>$<input style="width:80px;display:inline;margin:0" type="number" value="${p.price}" id="price${i}"></td>
+ <td>${p.limit}</td><td>${p.ads}</td><td>${p.hd}</td>
+ <td><button class="btn sm" onclick="savePlan(${i})">Save</button></td></tr>`).join('')}
+function savePlan(i){plans[i].price=+$('price'+i).value;store.set('plans',plans);
+  toast('💎 '+plans[i].name+' plan updated to $'+plans[i].price+'/mo')}
+renderPlans();
+
+/* Settings */
+function saveSettings(){store.set('settings',{name:$('setName').value,email:$('setEmail').value,
+  free:$('setFree').value,maint:$('setMaint').checked,provider:$('aiProvider').value,hasKey:!!$('aiKey').value});
+  toast('✅ Settings saved'+($('aiKey').value?' — AI API key stored':' (demo browser AI active)'))}
+const saved=store.get('settings',null);
+if(saved){$('setName').value=saved.name;$('setEmail').value=saved.email;$('setFree').value=saved.free;
+  $('setMaint').checked=saved.maint;$('aiProvider').value=saved.provider}
+</script>
+</body>
+</html>

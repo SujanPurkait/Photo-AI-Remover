@@ -1,0 +1,5 @@
+# ads.txt for ClearCut AI
+# IMPORTANT: Replace pub-XXXXXXXXXXXXXXXX with your real AdSense publisher ID
+# (AdSense dashboard -> Account -> Account information). Keep this file at
+# https://YOUR-DOMAIN/ads.txt  (root of the domain, not a subfolder).
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
